@@ -1,439 +1,94 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="Zhiyuan (Daniel) Yang builds applied AI and ML systems. Master's student at Carnegie Mellon University, seeking Summer 2027 internships in AI/ML and data science."
     />
-    <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#07090b" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ddaniel-code.github.io/" />
     <meta property="og:title" content="Zhiyuan (Daniel) Yang" />
-    <meta
-      property="og:description"
-      content="Applied AI and ML systems. Projects, experience and contact."
-    />
+    <meta property="og:description" content="Applied AI and ML systems. A short film, then the work." />
     <meta property="og:image" content="https://ddaniel-code.github.io/assets/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Zhiyuan (Daniel) Yang</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Lato:wght@400;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=20261122-carousel-a" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="film.css?v=12" />
+    <link rel="stylesheet" href="desk.css?v=12" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-
-    <svg class="illustration-defs" aria-hidden="true" width="0" height="0" focusable="false">
-      <defs>
-        <g id="climbing-hold">
-          <path d="M-8-4Q-4-10 3-7L9-3 6 6Q0 10-6 5Z" />
-          <circle cx="1" cy="0" r="1.6" />
-        </g>
-        <g id="robot-body">
-            <path d="M-3-8v-4m6 4v-4" class="robot-outline" />
-            <rect x="-7" y="-9" width="14" height="13" rx="5" class="robot-shell" />
-            <path d="M-3-3h6M-2 1h4" class="robot-detail" />
-            <g transform="rotate(-12 0 -18)">
-              <rect x="-10" y="-27" width="20" height="18" rx="6" class="robot-shell" />
-              <rect x="-7" y="-24" width="14" height="11" rx="4" class="robot-screen" />
-              <circle cx="-3" cy="-19" r="1.35" class="robot-eye" />
-              <circle cx="3" cy="-19" r="1.35" class="robot-eye" />
-            </g>
-          </g>
-        <g id="static-robot">
-          <g class="robot-limbs"><path data-limb="left-arm" d="M-6-7 L-17-13 L-11-23" />
-            <path data-limb="right-arm" d="M6-7 L17-15 L1-27" />
-            <path data-limb="left-leg" d="M-4 2 L-13 9 L-9 19" />
-            <path data-limb="right-leg" d="M4 2 L12 10 L1 23" /></g>
-          <use href="#robot-body" />
-        </g>
-      </defs>
-    </svg>
-
-    <div class="climbing-route" aria-hidden="true">
-      <svg viewBox="0 0 96 360" focusable="false">
-        <g class="holds">
-          <use href="#climbing-hold" class="hold-purple" x="45" y="310" />
-          <use href="#climbing-hold" class="hold-teal" x="55" y="260" />
-          <use href="#climbing-hold" class="hold-orange" x="40" y="210" />
-          <use href="#climbing-hold" class="hold-purple" x="54" y="160" />
-          <use href="#climbing-hold" class="hold-teal" x="42" y="110" />
-          <use href="#climbing-hold" class="hold-orange" x="56" y="60" />
-        </g>
-        <g class="climber" transform="translate(53 235)">
-          <g class="robot-limbs"><path data-limb="left-arm" d="M-6-7 L-17-13 L-11-23" />
-            <path data-limb="right-arm" d="M6-7 L17-15 L1-27" />
-            <path data-limb="left-leg" d="M-4 2 L-13 9 L-9 19" />
-            <path data-limb="right-leg" d="M4 2 L12 10 L1 23" /></g>
-          <use href="#robot-body" />
-        </g>
-      </svg>
-    </div>
-
-    <nav class="site-nav" aria-label="Sections">
-      <a class="site-mark" href="#top">Daniel Yang</a>
-      <div class="site-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
-    <header id="top" class="hero">
-      <div class="hero-copy">
-        <h1>
-          <span class="hello">Nice to e-meet you,</span>
-          I’m Zhiyuan (Daniel) Yang.
-        </h1>
-        <p class="lead">
-          I build applied AI and ML systems, and I come from statistics and data science. I’m a
-          master’s student at Carnegie Mellon University (MISM, Business Intelligence &amp; Data
-          Analytics), graduating December 2027, with a B.S. in Statistics and Data Science from
-          UNC–Chapel Hill.
-        </p>
-        <p class="status">
-          <span class="status-dot" aria-hidden="true"></span>
-          Seeking Summer 2027 internships in AI/ML and data science
-        </p>
-        <p class="status-note">
-          Also open to early-2028 new-grad roles in AI systems–oriented software engineering.
-        </p>
-        <nav class="contact-links" aria-label="Contact and profile links">
-          <a class="button button-primary" href="mailto:zhiyuan912912@gmail.com">Email me</a>
-          <a class="button" href="https://github.com/DDaniel-code">GitHub</a>
-          <a class="button" href="https://www.linkedin.com/in/daniel-yang912">LinkedIn</a>
-        </nav>
-        <dl class="toolbox">
-          <div>
-            <dt>Skills &amp; tools</dt>
-            <dd>Python · SQL · R · PyTorch · scikit-learn · Hugging Face Transformers · Streamlit · Databricks · Power BI</dd>
-          </div>
-          <div>
-            <dt>Technical focus</dt>
-            <dd>LLM evaluation · ML modeling · data pipelines</dd>
-          </div>
-        </dl>
-      </div>
-      <svg class="mobile-climber" viewBox="0 0 130 72" aria-hidden="true" focusable="false">
-        <use href="#climbing-hold" class="hold-orange" x="63" y="12" />
-        <use href="#climbing-hold" class="hold-teal" x="63" y="62" />
-        <use href="#climbing-hold" class="hold-purple" x="105" y="33" />
-        <use href="#static-robot" x="62" y="39" />
-      </svg>
+    <header class="bar">
+      <p class="who">Zhiyuan (Daniel) Yang</p>
+      <button class="skip" id="skip" type="button">Skip</button>
     </header>
 
-    <main id="content">
-      <section id="projects" aria-labelledby="projects-heading">
-        <div class="section-head">
-          <h2 id="projects-heading">Projects</h2>
-          <div class="carousel-controls">
-            <button type="button" class="carousel-button" data-dir="-1" aria-label="Previous projects">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" /></svg>
+    <main class="stage">
+      <div class="frame" id="frame">
+        <div class="reel" id="reel" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
+        <p class="sub" id="sub" aria-live="polite"></p>
+
+        <section class="screen" id="screen" aria-label="Inside the screen" hidden>
+          <video class="wall" id="wall" muted playsinline loop preload="none" poster="clips/wallpaper.jpg" src="clips/wallpaper.mp4" aria-hidden="true"></video>
+          <div class="wall-shade" aria-hidden="true"></div>
+
+          <header class="menu">
+            <h1>Zhiyuan (Daniel) Yang</h1>
+            <p class="clock" id="clock"></p>
+          </header>
+
+          <nav class="files" id="files" aria-label="On this computer">
+            <a class="file" href="#work">
+              <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 9a3 3 0 0 1 3-3h10l4 5h20a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" /></svg>
+              <span>Work</span>
+            </a>
+            <a class="file" href="#path">
+              <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M13 3h15l8 8v24a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M28 3v8h8M17 19h14M17 24h14M17 29h9" /></svg>
+              <span>Path.txt</span>
+            </a>
+            <a class="file" href="#about">
+              <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M13 3h15l8 8v24a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M28 3v8h8M17 19h14M17 24h10" /></svg>
+              <span>About.txt</span>
+            </a>
+            <a class="file" href="#contact">
+              <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="6" y="8" width="36" height="25" rx="3" /><path d="M7 10l17 13 17-13" /></svg>
+              <span>Contact</span>
+            </a>
+            <button class="file file-film" id="again" type="button">
+              <span class="still" aria-hidden="true"><img src="clips/pittsburgh.jpg" alt="" /></span>
+              <span>The film.mov</span>
             </button>
-            <button type="button" class="carousel-button" data-dir="1" aria-label="Next projects">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" /></svg>
-            </button>
-          </div>
-        </div>
+          </nav>
 
-        <div class="carousel-track" tabindex="0" role="group" aria-label="Projects. Scroll sideways for more.">
-          <article class="card">
-            <a class="shot" href="https://github.com/DDaniel-code/carematch">
-              <img src="assets/carematch-results.webp" width="1600" height="1000" loading="lazy"
-                alt="CareMatch results for dialysis in Delhi: three facilities with quoted evidence, next to a map" />
-            </a>
-            <div class="card-body">
-              <p class="kicker">CMU × Databricks Datathon · Nov 2026</p>
-              <h3><a href="https://github.com/DDaniel-code/carematch">CareMatch</a></h3>
-              <p>
-                Finds healthcare facilities in India from 10,088 web-extracted records and quotes the sentence each suggestion rests on. A claim-level text classifier, a positive-unlabeled model and a maximum-coverage optimizer tell NGO planners whom to call first. Built in a team of two.
-              </p>
-              <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>Databricks</li></ul>
-              <p class="links">
-                <a href="https://github.com/DDaniel-code/carematch">Code</a>
-                <a href="https://github.com/DDaniel-code/carematch/blob/main/CareMatch.ipynb">Notebook</a>
-                <a href="https://drive.google.com/file/d/10Rhk7EOS42YudWVIZFz0DcujLDztApqp/view">Demo video</a>
-              </p>
-            </div>
+          <article class="win" id="win" role="dialog" aria-labelledby="win-title" hidden>
+            <header class="win-bar" id="win-bar">
+              <a class="win-close" href="#desk" aria-label="Close window"><span aria-hidden="true">×</span></a>
+              <a class="win-back" id="win-back" href="#work" hidden>‹ Work</a>
+              <h2 id="win-title" tabindex="-1"></h2>
+            </header>
+            <div class="win-body" id="win-body"></div>
           </article>
 
-          <article class="card">
-            <a class="shot shot-figure" href="https://github.com/DDaniel-code/2026-data-challenge-forecasting">
-              <img src="assets/forecasting-pipeline.svg" width="1200" height="750" loading="lazy"
-                alt="Diagram of the forecasting pipeline: observed history, known-future covariates and temporal descriptors feed leakage-safe features, three tree-based models and a fixed blend that forecasts 1, 6, 24 and 48 hours ahead" />
-            </a>
-            <div class="card-body">
-              <p class="kicker">INFORMS 2026 Data Challenge · Aug – Sep 2026</p>
-              <h3><a href="https://github.com/DDaniel-code/2026-data-challenge-forecasting">Multi-Horizon Power Outage Forecasting</a></h3>
-              <p>
-                Developed a multi-horizon power outage forecasting pipeline using ExtraTrees, LightGBM, and CatBoost, with county-disjoint cross-validation to evaluate generalization to unseen counties.
-              </p>
-              <ul class="tags"><li>LightGBM</li><li>CatBoost</li><li>scikit-learn</li></ul>
-              <p class="links">
-                <a href="https://github.com/DDaniel-code/2026-data-challenge-forecasting">Code</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="shot" href="https://github.com/DDaniel-code/UNC-wifi-signal-decoding">
-              <img src="assets/wifi-poster.webp" width="1400" height="1050" loading="lazy"
-                alt="Poster: Decoding Wi-Fi Packet Signals Using Deep Learning, with the pipeline, per-bit accuracy and results table" />
-            </a>
-            <div class="card-body">
-              <p class="kicker">UNC Data Science Practicum · Jan – May 2026</p>
-              <h3><a href="https://github.com/DDaniel-code/UNC-wifi-signal-decoding">Wi-Fi Signal Decoding</a></h3>
-              <p>
-                Evaluated CNN and masked-autoencoder approaches for decoding 24-bit Wi-Fi headers from low-bandwidth IQ signals. Mentored by Dr. Zhihui Gao. The image is the team’s practicum poster.
-              </p>
-              <ul class="tags"><li>PyTorch</li><li>Masked autoencoders</li><li>Signal processing</li></ul>
-              <p class="links">
-                <a href="https://github.com/DDaniel-code/UNC-wifi-signal-decoding">Code</a>
-                <a href="https://github.com/DDaniel-code/UNC-wifi-signal-decoding#posters">Posters</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="shot" href="https://github.com/JJ69c/IdeaLab">
-              <img src="assets/idealab.webp" width="1200" height="750" loading="lazy"
-                alt="IdeaLab simulation view: a network of simulated personas reacting to a product idea, with an event feed" />
-            </a>
-            <div class="card-body">
-              <p class="kicker">Research collaboration · Jan – May 2026</p>
-              <h3><a href="https://github.com/JJ69c/IdeaLab">IdeaLab</a></h3>
-              <p>
-                A synthetic-population idea tester: 30 AI personas across 8 behavioural archetypes react to a product idea, talk to each other, and adopt or reject it over eight rounds. I researched and prototyped persona design and evaluation, with William (@JJ69c).
-              </p>
-              <ul class="tags"><li>LLM agents</li><li>FastAPI</li><li>React</li><li>SQLite</li></ul>
-              <p class="links">
-                <a href="https://github.com/JJ69c/IdeaLab">Code</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="shot shot-figure" href="https://github.com/DDaniel-code/dreamer-pixels">
-              <img src="assets/dreamer-pilot.webp" width="1200" height="679" loading="lazy"
-                alt="Training return over 100,000 environment steps for a single-seed Cartpole swing-up pilot" />
-            </a>
-            <div class="card-body">
-              <p class="kicker">CMU 11-785 · Aug 2026 – present <span class="chip">In progress</span></p>
-              <h3><a href="https://github.com/DDaniel-code/dreamer-pixels">Reinforcement Learning from Pixels</a></h3>
-              <p>
-                Researching DreamerV1-style latent world models for visual control from pixels, with responsibility for literature review and training scripts for DeepMind Control Suite experiments. The curve is a single-seed pilot run.
-              </p>
-              <ul class="tags"><li>PyTorch</li><li>World models</li><li>DeepMind Control Suite</li></ul>
-              <p class="links">
-                <a href="https://github.com/DDaniel-code/dreamer-pixels">Code</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="shot">
-              <img src="assets/retention-agent.webp?v=2" width="1200" height="750" loading="lazy"
-                alt="Risk dashboard of a customer-retention reference app, running locally" />
-            </div>
-            <div class="card-body">
-              <p class="kicker">AI Agent Project · Nov 2026 – present <span class="chip">In progress</span></p>
-              <h3>Enterprise Retention Agent</h3>
-              <p>
-                Working through an end-to-end reference system: ETL and data-quality checks, a churn model, and a multi-agent retention copilot served through FastAPI and Streamlit. The screenshot is the course’s reference app running on my machine; my own extensions come next.
-              </p>
-              <ul class="tags"><li>ETL</li><li>Churn modeling</li><li>Agents</li><li>FastAPI</li></ul>
-            </div>
-          </article>
-        </div>
-        <div class="carousel-progress" aria-hidden="true"><span></span></div>
-
-        <h3 class="more-heading">More work</h3>
-        <ul class="entries">
-          <li>
-            <h3 class="entry-heading">
-              <span>
-                <a href="https://github.com/DDaniel-code/geospatial-rice-mapping"
-                  >Satellite-Based Rice Mapping</a
-                >
-                <span class="meta">· Team Project</span>
-              </span>
-              <time class="entry-date">09/2025 – 12/2025</time>
-            </h3>
-            <p class="subtext">
-              Co-developed a dual-stream CNN combining radar and optical satellite imagery
-              to classify rice fields for food-security analysis.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>Crop Diversity &amp; Insurance Risk <span class="meta">· UNC DATA 543</span></span>
-              <time class="entry-date">01/2026 – 05/2026</time>
-            </h3>
-            <p class="subtext">
-              Built a county-year modeling pipeline using USDA data to study crop diversity,
-              insurance loss ratios, and claim volatility.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>GPU Inference Benchmarking <span class="chip">In progress</span></span>
-              <time class="entry-date">08/2026 – Present</time>
-            </h3>
-            <p class="subtext">
-              Building a controlled benchmarking workflow to compare vLLM and Hugging Face
-              Transformers across A100 and V100 GPUs, concurrency levels, and context lengths.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>Yuan Link <span class="meta">· Local workflow toolkit</span> <span class="chip">In progress</span></span>
-              <time class="entry-date">06/2026 – Present</time>
-            </h3>
-            <p class="subtext">
-              Designing a controlled CRM foundation for a matchmaking charity program: CSV/DOCX
-              data migration, database-backed record management, and AI-assisted information
-              extraction. Early stage, with a FastAPI and Postgres skeleton in place.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <ul>
-          <li>
-            <h3 class="entry-heading">
-              <span>AI Infrastructure Intern <span class="meta">· Fenghe Intelligence</span></span>
-              <time class="entry-date">07/2026 – 08/2026</time>
-            </h3>
-            <p class="subtext">
-              Researched client requirements and reviewed AI infrastructure proposals, assessing
-              how GPU scheduling, storage, networking, and ROCm-related constraints shaped
-              deployment choices.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>AI Product Intern <span class="meta">· SpeakPal.ai</span></span>
-              <time class="entry-date">12/2025 – 06/2026</time>
-            </h3>
-            <p class="subtext">
-              Developed scenario-based English-training content for an enterprise hospitality
-              client and evaluated commercial LLM and speech services to inform product and
-              model decisions.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>Supply Chain Data Scientist Intern <span class="meta">· Yanfeng Automotive</span></span>
-              <time class="entry-date">05/2025 – 08/2025</time>
-            </h3>
-            <p class="subtext">
-              Built forecasting and inventory analytics connected to ERP data to support daily
-              planning and supplier decisions.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>Supply Chain Data Analyst Intern <span class="meta">· Youhua</span></span>
-              <time class="entry-date">09/2024 – 12/2024</time>
-            </h3>
-            <p class="subtext">
-              Built cost models and dashboards to identify recoverable materials and modeled a
-              potential 8% reduction in supply costs.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>Equity Research Summer Analyst <span class="meta">· Sealand Securities</span></span>
-              <time class="entry-date">06/2024 – 08/2024</time>
-            </h3>
-            <p class="subtext">
-              Built a Python pipeline using web scraping and tree-based modeling to structure
-              multi-year earnings data for the research team, reducing recurring manual research
-              by about 10 hours per week.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="volunteer-heading">
-        <h2 id="volunteer-heading">Volunteer Experience</h2>
-        <ul>
-          <li>
-            <h3 class="entry-heading">
-              <span>Volunteer Engineer <span class="meta">· Develop for Good</span></span>
-              <time class="entry-date">Summer 2026</time>
-            </h3>
-            <p class="subtext">
-              Pro bono project for the
-              <a href="https://tar-syndrome-awareness.square.site/">TAR Syndrome Association</a>.
-            </p>
-            <p class="subtext">
-              Contributed to a 16-week nonprofit website redesign and handoff.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section id="education" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <ul>
-          <li>
-            <h3 class="entry-heading">
-              <span>Carnegie Mellon University</span>
-              <time class="entry-date">Aug 2026–Dec 2027</time>
-            </h3>
-            <p class="subtext">
-              Master of Information Systems Management, Business Intelligence and Data Analytics.
-            </p>
-          </li>
-          <li>
-            <h3 class="entry-heading">
-              <span>University of North Carolina at Chapel Hill</span>
-              <time class="entry-date">Aug 2023–May 2026</time>
-            </h3>
-            <p class="subtext">
-              B.S. in Statistics and Data Science, minor in Risk Management. Graduated with
-              Distinction.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Interests</h2>
-        <p class="subtext">
-          LLM evaluation, AI agents, and responsible AI. Away from the screen,
-          I’m usually bouldering.
-        </p>
-      </section>
+          <p class="note">Footage from Pexels: Aki HP, Tima Miroshnichenko, Phalgunn Maharishi, Miltan Monjib, Konsta Nurkkala, Mansen Lin, Vasilis Karkalas, Artem Podrez.</p>
+        </section>
+      </div>
+      <div class="line" aria-hidden="true"><i id="line"></i></div>
     </main>
 
-    <footer id="contact">
-      <div class="contact-card">
-        <h2>Let’s talk</h2>
-        <p>
-          I’m looking for Summer 2027 internships in AI/ML and data science. The fastest way to
-          reach me is email.
-        </p>
-        <p class="contact-links">
-          <a class="button button-primary" href="mailto:zhiyuan912912@gmail.com">zhiyuan912912@gmail.com</a>
-          <a class="button" href="https://www.linkedin.com/in/daniel-yang912">LinkedIn</a>
-          <a class="button" href="https://github.com/DDaniel-code">GitHub</a>
-        </p>
-      </div>
-      <p class="fine">© 2026 Zhiyuan Yang. All rights reserved.</p>
+    <footer class="keys" id="keys">
+      <span>Click, tap or → for the next line</span>
+      <span>Space to pause</span>
     </footer>
-    <script src="script.js?v=20261122-carousel-a" defer></script>
+
+    <script src="data.js?v=12"></script>
+    <script src="film.js?v=12"></script>
+    <script src="desk.js?v=12"></script>
   </body>
 </html>

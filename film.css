@@ -1,0 +1,168 @@
+/* A short film in a 4:3 frame. One shot, one sentence at a time. */
+:root {
+  --black: #07090b;
+  --white: #f1f4f5;
+  --dim: rgba(241, 244, 245, 0.46);
+  --screen: #e7ecee;
+  --ink: #10171b;
+  --sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bar: 52px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: var(--bar) 1fr var(--bar);
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---------- the quiet edges ---------- */
+.bar, .keys {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 36px);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.who { margin: 0; color: var(--white); font-weight: 600; }
+.skip { letter-spacing: inherit; text-transform: inherit; padding: 8px 0; transition: color 0.3s; }
+.skip:hover, .skip:focus-visible { color: var(--white); }
+.keys { justify-content: center; gap: 28px; transition: opacity 1.6s; }
+.keys.is-quiet { opacity: 0; }
+
+/* ---------- the frame ---------- */
+.stage {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 0 clamp(0px, 2vw, 24px);
+}
+.frame {
+  position: relative;
+  width: min(100%, calc((100vh - var(--bar) * 2 - 20px) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+  container-type: size;
+  cursor: pointer;
+}
+.reel { position: absolute; inset: 0; transition: transform 3.4s cubic-bezier(0.6, 0, 0.3, 1); }
+.reel video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+.reel video.is-on { opacity: 1; animation: drift 26s linear both; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* film grain and a soft falloff at the edges */
+.grain {
+  position: absolute;
+  inset: -40px;
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: weave 0.6s steps(1) infinite;
+}
+@keyframes weave {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-21px, 13px); }
+  34% { transform: translate(17px, -29px); }
+  51% { transform: translate(-33px, -8px); }
+  68% { transform: translate(9px, 31px); }
+  85% { transform: translate(28px, 6px); }
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(4, 8, 11, 0.5), rgba(4, 8, 11, 0) 36%),
+    radial-gradient(120% 90% at 50% 46%, rgba(0, 0, 0, 0) 55%, rgba(2, 6, 9, 0.42) 100%);
+  transition: opacity 2s;
+}
+
+/* ---------- the words ---------- */
+.sub {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 8.5%;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 500;
+  font-size: clamp(15px, 2.75cqw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+.sub.is-on { opacity: 1; }
+
+/* ---------- the line under the frame ---------- */
+.line { width: min(100%, calc((100vh - var(--bar) * 2 - 20px) * 4 / 3)); height: 1px; background: rgba(241, 244, 245, 0.14); }
+.line i { display: block; height: 100%; width: 0; background: rgba(241, 244, 245, 0.7); transition: width 0.8s linear; }
+
+/* ---------- the end: the camera goes into the screen ---------- */
+.frame.is-entering .shade, .frame.is-inside .shade { opacity: 0; }
+.frame.is-entering .grain, .frame.is-inside .grain { opacity: 0.12; }
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--screen);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease 1.7s;
+}
+.frame.is-entering::after, .frame.is-inside::after { opacity: 1; }
+
+:focus-visible { outline: 1.5px solid currentColor; outline-offset: 4px; }
+
+/* ---------- narrow, upright screens: the words sit under the picture ---------- */
+@media (max-aspect-ratio: 1 / 1) {
+  .stage { align-content: center; padding-bottom: 150px; }
+  .frame { overflow: visible; }
+  .reel, .grain, .shade { overflow: hidden; }
+  .grain { inset: 0; animation: none; }
+  .sub {
+    top: calc(100% + 34px);
+    bottom: auto;
+    left: 5%;
+    right: 5%;
+    font-size: clamp(17px, 5cqw, 24px);
+    text-shadow: none;
+  }
+  .line { order: -1; display: none; }
+  .keys > span:nth-child(2) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel video.is-on { animation: none; }
+  .grain { animation: none; }
+  .reel { transition: none; }
+}

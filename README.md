@@ -1,12 +1,18 @@
 # Zhiyuan Daniel Yang — Personal Site
 
-A responsive personal website built with plain HTML, CSS, and a small script: a sideways-scrolling
-project gallery, a résumé-style list of experience, and a scroll-linked bouldering route.
+A personal website in plain HTML, CSS and JavaScript, with no build step.
 
-- `index.html`: all content.
-- `styles.css`: layout and colours, with a dark theme that follows the system setting.
-- `script.js`: the project carousel and the climbing robot.
-- `assets/`: project screenshots and figures (WebP), plus the link-preview image `og.jpg`.
+The page opens as a short film in a 4:3 frame: eight shots, one sentence at a time. At the
+end the camera goes into a laptop screen, and the screen is a small desktop that holds the
+work (`#work`), the path (`#path`), the film's words (`#about`) and contact details
+(`#contact`). Any of those addresses opens the desktop directly and skips the film.
+
+- `index.html`: the frame, the desktop and its files.
+- `film.css`, `film.js`: the film (shots, subtitles, timing, the push into the screen).
+- `desk.css`, `desk.js`: the desktop and its window.
+- `data.js`: all projects, roles and links. Edit this file to change the content.
+- `clips/`: the footage (from Pexels, graded and cut to 4:3) and its poster frames.
+- `assets/`: project images, the Wi-Fi report and `og.jpg`.
 
 ## GitHub Pages
 
@@ -15,4 +21,4 @@ This repository is published automatically from the `main` branch at
 
 ## Local preview
 
-Open `index.html` directly, or serve this folder with any static HTTP server.
+Serve this folder with any static HTTP server, for example `python3 -m http.server`.
