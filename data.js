@@ -75,6 +75,10 @@ window.SITE = {
         {
           "href": "https://github.com/DDaniel-code/UNC-wifi-signal-decoding#posters",
           "label": "Posters"
+        },
+        {
+          "href": "assets/wifi-protocol-classification-report.pdf",
+          "label": "Report"
         }
       ],
       "img": "assets/wifi-poster.webp",
