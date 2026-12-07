@@ -117,17 +117,22 @@
     if (!hash) {
       show(null);
       FILM.restart();
+      track.page("/", "The film");
       return;
     }
     if (!FILM.state().inside) FILM.enter({ instant: true });
     const [name, arg] = hash.split("/");
     show(name, arg);
+    track.page(`/${shown || "desk"}`, shown ? title.textContent : "Desktop");
   };
 
   window.addEventListener("hashchange", route);
 
   document.addEventListener("film:inside", () => {
-    if (!location.hash) history.replaceState(null, "", "#desk");
+    if (!location.hash) {
+      history.replaceState(null, "", "#desk");
+      track.page("/desk", "Desktop");
+    }
     wall.play().catch(() => {});
   });
 
@@ -136,6 +141,7 @@
     show(null);
     wall.pause();
     FILM.restart();
+    track.event("film-replayed", "Opened The film.mov");
   });
 
   document.addEventListener("keydown", (event) => {
@@ -144,8 +150,14 @@
   });
 
   body.addEventListener("click", async (event) => {
+    const link = event.target.closest("a[href]");
+    if (link && !link.getAttribute("href").startsWith("#")) {
+      const what = link.classList.contains("proj-img") ? "picture" : link.textContent.trim();
+      track.event(`link ${shown} ${what}`, link.href);
+    }
     const mail = event.target.closest("#mail");
     if (!mail) return;
+    track.event("email-copied", "Copied the email address");
     const state = $("mail-state");
     try {
       await navigator.clipboard.writeText(mail.dataset.email);

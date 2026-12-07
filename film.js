@@ -111,7 +111,10 @@
 
   const go = (index) => {
     if (inside) return;
-    if (index >= beats.length) return enter();
+    if (index >= beats.length) {
+      track.event("film-finished", "Watched the film to the end");
+      return enter();
+    }
     at = Math.max(0, index);
     const beat = beats[at];
     showShot(beat.s);
@@ -196,7 +199,11 @@
     else if (event.key === "ArrowLeft") step(-1);
     else if (event.key === " ") { event.preventDefault(); setPaused(!paused); }
   });
-  document.getElementById("skip").addEventListener("click", () => enter());
+  document.getElementById("skip").addEventListener("click", () => {
+    if (inside) return;
+    track.event(`film-skipped-shot-${beats[at].s + 1}`, `Skipped the film during shot ${beats[at].s + 1} of ${SHOTS.length}`);
+    enter();
+  });
 
   window.FILM = {
     beats,
