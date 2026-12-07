@@ -231,7 +231,7 @@ window.SITE = {
       "when": "Aug 2026–Dec 2027",
       "progress": false,
       "href": null,
-      "text": "Master of Information Systems Management, Business Intelligence and Data Analytics."
+      "text": "Master of Information Systems Management. Recipient of merit-based scholarship."
     },
     {
       "name": "University of North Carolina at Chapel Hill",

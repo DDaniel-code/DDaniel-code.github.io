@@ -38,8 +38,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--dim);
 }
 .who { margin: 0; color: var(--white); font-weight: 600; }
-.skip { letter-spacing: inherit; text-transform: inherit; padding: 8px 0; transition: color 0.3s; }
-.skip:hover, .skip:focus-visible { color: var(--white); }
+.skip {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: inherit;
+  color: var(--white);
+  padding: 8px 20px;
+  border: 1px solid rgba(241, 244, 245, 0.55);
+  border-radius: 999px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.skip:hover, .skip:focus-visible { background: var(--white); border-color: var(--white); color: var(--black); }
 .keys { justify-content: center; gap: 28px; transition: opacity 1.6s; }
 .keys.is-quiet { opacity: 0; }
 
