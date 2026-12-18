@@ -4,8 +4,9 @@ A personal website in plain HTML, CSS and JavaScript, with no build step.
 
 The page opens as a short film in a 4:3 frame: eight shots, one sentence at a time. At the
 end the camera goes into a laptop screen, and the screen is a small desktop that holds the
-work (`#work`), the path (`#path`), the film's words (`#about`) and contact details
-(`#contact`). Any of those addresses opens the desktop directly and skips the film.
+work (`#work`), the path (`#path`), the film's words (`#about`), contact details
+(`#contact`) and a photo album of a winter road trip (`#trip`). Any of those addresses
+opens the desktop directly and skips the film.
 
 - `index.html`: the frame, the desktop and its files.
 - `film.css`, `film.js`: the film (shots, subtitles, timing, the push into the screen).
@@ -13,6 +14,8 @@ work (`#work`), the path (`#path`), the film's words (`#about`) and contact deta
 - `data.js`: all projects, roles and links. Edit this file to change the content.
 - `clips/`: the footage (from Pexels, graded and cut to 4:3) and its poster frames.
 - `assets/`: project images, the Wi-Fi report and `og.jpg`.
+- `trip/`: the road trip photos, each in a small and a large size, with their metadata
+  removed. Their order, captions and the map's route are in `data.js` under `trip`.
 
 ## GitHub Pages
 

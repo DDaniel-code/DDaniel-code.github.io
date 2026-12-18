@@ -242,7 +242,15 @@ window.SITE = {
       "text": "B.S. in Statistics and Data Science, minor in Risk Management. Graduated with Distinction."
     }
   ],
-  "volunteer": [
+  "activities": [
+    {
+      "name": "Program Admission Ambassador",
+      "meta": "Carnegie Mellon University, MISM",
+      "when": "2026 – Present",
+      "progress": false,
+      "href": null,
+      "text": "Student ambassador for admissions to the Master of Information Systems Management program."
+    },
     {
       "name": "Volunteer Engineer",
       "meta": "Develop for Good",
@@ -277,5 +285,113 @@ window.SITE = {
       "href": null,
       "text": "Designing a controlled CRM foundation for a matchmaking charity program: CSV/DOCX data migration, database-backed record management, and AI-assisted information extraction. Early stage, with a FastAPI and Postgres skeleton in place."
     }
-  ]
+  ],
+  "trip": {
+    "line": "A winter I keep coming back to",
+    "title": "Road trip, winter 2023",
+    "when": "Dec 21, 2023 – Jan 8, 2024",
+    "where": "Colorado, Utah, Nevada, California, Arizona",
+    "cover": "6265",
+    "hero": "5952",
+    "stops": [
+      { "name": "Boulder", "when": "Dec 21", "at": [-105.27, 40.01] },
+      { "name": "Moab", "when": "Dec 22", "at": [-109.74, 38.47] },
+      { "name": "Salt Lake City", "when": "Dec 23–24", "at": [-111.89, 40.76] },
+      { "name": "Bonneville Salt Flats", "when": "Dec 25", "at": [-113.9, 40.76] },
+      { "name": "San Francisco", "when": "Dec 26–27", "at": [-122.42, 37.77] },
+      { "name": "Yosemite", "when": "Dec 28", "at": [-119.59, 37.74] },
+      { "name": "Kings Canyon and Sequoia", "when": "Dec 29", "at": [-118.77, 36.57] },
+      { "name": "Page", "when": "Dec 31", "at": [-111.46, 36.91] },
+      { "name": "Grand Canyon", "when": "Dec 31", "at": [-111.92, 36.0] },
+      { "name": "Monument Valley", "when": "Jan 1", "at": [-110.11, 36.98] },
+      { "name": "Denver and Boulder", "when": "Jan 4–8", "at": [-104.99, 39.74] }
+    ],
+    "road": [[-105.27, 40.01], [-105.22, 39.75], [-105.51, 39.74], [-106.07, 39.63], [-106.37, 39.64], [-107.32, 39.55], [-107.78, 39.53], [-108.21, 39.33], [-108.55, 39.07], [-109.82, 38.94], [-109.74, 38.47], [-109.82, 38.94], [-110.16, 38.99], [-110.81, 39.6], [-111.65, 40.11], [-111.89, 40.76], [-113.9, 40.76], [-114.04, 40.74], [-115.76, 40.83], [-117.74, 40.97], [-118.47, 40.18], [-119.25, 39.61], [-119.81, 39.53], [-120.18, 39.33], [-121.49, 38.58], [-122.42, 37.77], [-122.17, 37.43], [-121.43, 37.74], [-120.85, 37.77], [-119.59, 37.74], [-119.65, 37.33], [-119.79, 36.74], [-118.96, 36.74], [-118.77, 36.57], [-118.9, 36.44], [-119.29, 36.33], [-119.02, 35.37], [-118.45, 35.13], [-117.02, 34.9], [-115.14, 36.17], [-113.58, 37.1], [-112.53, 37.05], [-111.46, 36.91], [-111.41, 35.88], [-111.92, 36.0], [-111.41, 35.88], [-111.46, 36.91], [-110.26, 36.73], [-110.11, 36.98], [-109.87, 37.15], [-109.55, 37.28], [-109.48, 37.62], [-109.34, 37.87], [-109.55, 38.57], [-109.82, 38.94], [-108.55, 39.07], [-108.21, 39.33], [-107.78, 39.53], [-107.32, 39.55], [-106.37, 39.64], [-106.07, 39.63], [-105.51, 39.74], [-105.22, 39.75], [-104.99, 39.74], [-105.27, 40.01]],
+    "states": [
+      { "name": "Colorado", "label": [-106.6, 38.2], "edge": [[-109.05, 41], [-102.05, 41], [-102.05, 37], [-109.05, 37]] },
+      { "name": "Utah", "label": [-112.6, 39.1], "edge": [[-114.05, 42], [-111.05, 42], [-111.05, 41], [-109.05, 41], [-109.05, 37], [-114.05, 37]] },
+      { "name": "Arizona", "label": [-112.9, 35.2], "edge": [[-114.05, 37], [-109.05, 37], [-109.05, 31.33], [-111.07, 31.33], [-114.81, 32.49], [-114.72, 32.72], [-114.5, 33.0], [-114.52, 33.6], [-114.13, 34.26], [-114.43, 34.6], [-114.63, 35.0], [-114.74, 36.02], [-114.05, 36.15]] },
+      { "name": "Nevada", "label": [-116.9, 39.3], "edge": [[-120, 42], [-114.05, 42], [-114.05, 36.15], [-114.74, 36.02], [-114.63, 35.0], [-120, 39]] },
+      { "name": "California", "label": [-121.3, 39.9], "edge": [[-124.21, 42], [-120, 42], [-120, 39], [-114.63, 35.0], [-114.43, 34.6], [-114.13, 34.26], [-114.52, 33.6], [-114.5, 33.0], [-114.72, 32.72], [-117.12, 32.53], [-117.25, 32.85], [-117.6, 33.4], [-118.25, 33.72], [-118.5, 34.02], [-119.25, 34.15], [-120.47, 34.45], [-120.65, 35.15], [-120.87, 35.37], [-121.8, 36.25], [-121.95, 36.6], [-122.05, 36.95], [-122.5, 37.5], [-122.52, 37.78], [-123.0, 38.0], [-123.05, 38.3], [-123.7, 38.95], [-124.4, 40.44], [-124.2, 40.8], [-124.2, 41.75]] }
+    ],
+    "legs": [
+      {
+        "name": "Boulder",
+        "when": "Dec 21–22",
+        "photos": [
+          { "id": "7396", "w": 1600, "h": 1200, "place": "Davidson Mesa overlook" },
+          { "id": "7410", "w": 1600, "h": 1200, "place": "University of Colorado Boulder" },
+          { "id": "7412", "w": 1600, "h": 1200, "place": "Flagstaff Mountain" },
+          { "id": "5855", "w": 1600, "h": 1200, "place": "Lost Gulch Overlook" },
+          { "id": "7435", "w": 1600, "h": 1200, "place": "Lost Gulch Overlook" },
+          { "id": "7454", "w": 1600, "h": 1200, "place": "I-70 west at Genesee" },
+          { "id": "7456", "w": 1600, "h": 1200, "place": "I-70 west" }
+        ]
+      },
+      {
+        "name": "Utah",
+        "when": "Dec 22–25",
+        "photos": [
+          { "id": "7529", "w": 1600, "h": 1200, "place": "Dead Horse Point State Park" },
+          { "id": "7685", "w": 1600, "h": 1200, "place": "University of Utah, Salt Lake City" },
+          { "id": "7696", "w": 1600, "h": 766, "place": "University of Utah, Salt Lake City" },
+          { "id": "5934", "w": 1600, "h": 1200, "place": "Great Salt Lake State Park" },
+          { "id": "5952", "w": 1600, "h": 1200, "place": "Great Salt Lake" },
+          { "id": "7729", "w": 1600, "h": 1200, "place": "Great Salt Lake" },
+          { "id": "7754", "w": 1600, "h": 1200, "place": "Diamond Fork Canyon" },
+          { "id": "7783", "w": 1600, "h": 1200, "place": "Bonneville Salt Flats" },
+          { "id": "7793", "w": 1600, "h": 1200, "place": "I-80, Nevada" }
+        ]
+      },
+      {
+        "name": "California",
+        "when": "Dec 26–29",
+        "photos": [
+          { "id": "7916", "w": 1200, "h": 1600, "place": "San Francisco" },
+          { "id": "7930", "w": 1200, "h": 1600, "place": "Twin Peaks, San Francisco" },
+          { "id": "8042", "w": 1600, "h": 1200, "place": "Golden Gate Bridge from Battery Spencer" },
+          { "id": "7953", "w": 1200, "h": 1600, "place": "Stanford Memorial Church" },
+          { "id": "8061", "w": 1200, "h": 1600, "place": "Tunnel View, Yosemite" },
+          { "id": "8108", "w": 1600, "h": 1200, "place": "Yosemite Falls" },
+          { "id": "6117", "w": 1200, "h": 1600, "place": "Half Dome, Yosemite" },
+          { "id": "8118", "w": 1600, "h": 1200, "place": "El Capitan, Yosemite" },
+          { "id": "8154", "w": 1600, "h": 1200, "place": "Kings Canyon National Park" },
+          { "id": "6141", "w": 1600, "h": 1200, "place": "Generals Highway" },
+          { "id": "6160", "w": 1200, "h": 1600, "place": "Giant Forest, Sequoia National Park" },
+          { "id": "6172", "w": 1600, "h": 1200, "place": "Giant Forest, Sequoia National Park" },
+          { "id": "6189", "w": 1600, "h": 1200, "place": "Sunset near Tehachapi" }
+        ]
+      },
+      {
+        "name": "Arizona",
+        "when": "Dec 31 – Jan 1",
+        "photos": [
+          { "id": "6265", "w": 1600, "h": 1200, "place": "Horseshoe Bend" },
+          { "id": "6267", "w": 1200, "h": 1600, "place": "Horseshoe Bend" },
+          { "id": "8395", "w": 1600, "h": 938, "place": "Desert View, Grand Canyon" },
+          { "id": "8408", "w": 1600, "h": 1200, "place": "Lipan Point, Grand Canyon" },
+          { "id": "8426", "w": 1600, "h": 1200, "place": "Moran Point, Grand Canyon" },
+          { "id": "8439", "w": 1200, "h": 1600, "place": "Wahweap Overlook, Lake Powell, after dark" },
+          { "id": "8546", "w": 1600, "h": 1200, "place": "Monument Valley" },
+          { "id": "6324", "w": 1200, "h": 1600, "place": "US-163, Monument Valley" },
+          { "id": "8562", "w": 1600, "h": 1200, "place": "I-70 near De Beque, Colorado" }
+        ]
+      },
+      {
+        "name": "Colorado",
+        "when": "Jan 4–8",
+        "photos": [
+          { "id": "6367", "w": 1200, "h": 1600, "place": "Colorado Convention Center, Denver" },
+          { "id": "8595", "w": 1200, "h": 1600, "place": "Colorado State Capitol, Denver" },
+          { "id": "8601", "w": 1200, "h": 1600, "place": "Denver Art Museum" },
+          { "id": "8623", "w": 1600, "h": 1200, "place": "Rocky Mountain National Park" },
+          { "id": "8705", "w": 1600, "h": 1200, "place": "Red Rocks Amphitheatre" },
+          { "id": "8733", "w": 1600, "h": 1200, "place": "Loveland Pass" },
+          { "id": "8750", "w": 1200, "h": 1600, "place": "Loveland Pass" },
+          { "id": "6504", "w": 1600, "h": 1200, "place": "Loveland Pass" },
+          { "id": "8768", "w": 1600, "h": 1002, "place": "Davidson Mesa overlook, Jan 8" }
+        ]
+      }
+    ]
+  }
 };

@@ -241,6 +241,43 @@ body.is-inside .bar, body.is-inside .keys, body.is-inside .line { opacity: 0; po
 .links a:hover, .next a:hover, .reach a:hover { border-color: var(--ink); }
 .next { margin: 2.6em 0 0; padding-top: 1.2em; border-top: 1px solid rgba(16, 23, 27, 0.1); font-size: 0.9em; text-align: right; }
 
+/* the road trip is the warm corner of a grey desktop: peach at the top fading into
+   the pale sky blue of the rest of the site, and the photos keep their own colours */
+.win.is-warm { background: linear-gradient(180deg, #fdf0e3 0%, #f8f1ea 42%, #e8f0f5 100%); border-color: rgba(255, 255, 255, 0.8); }
+.win.is-warm .win-bar { border-bottom-color: rgba(120, 72, 20, 0.14); }
+.trip-hero { display: block; width: calc(100% + 4em); max-width: none; margin: -1.7em -2em 1.5em; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 72%; }
+.trip-line { margin: 0; font-size: 2.3em; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: #a8401a; }
+.still.is-photos { box-shadow: 0.3em -0.3em 0 -1.4px rgba(255, 255, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35); }
+.still.is-photos::after { content: none; }
+.trip .when { margin: 0.6em 0 0; font-size: 0.86em; color: rgba(70, 48, 28, 0.75); }
+.map { display: block; width: 100%; height: auto; margin: 1.4em 0 0; border-radius: 6px; background: rgba(90, 70, 50, 0.06); }
+.map polygon { fill: rgba(255, 255, 255, 0.62); stroke: rgba(120, 72, 20, 0.28); stroke-width: 1; stroke-linejoin: round; }
+.map .state { font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-anchor: middle; fill: rgba(120, 72, 20, 0.42); }
+.map .road { fill: none; stroke: #c9541f; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.map circle { fill: #c9541f; stroke: #fff; stroke-width: 1.5; }
+.map g text { font-size: 9.5px; font-weight: 700; text-anchor: middle; fill: #fff; }
+.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45em 1.4em; margin: 1em 0 0; padding: 0; list-style: none; counter-reset: stop; font-size: 0.86em; }
+.stops li { counter-increment: stop; display: grid; grid-template-columns: 1.7em minmax(0, 1fr); align-content: start; align-items: baseline; }
+.stops li::before { content: counter(stop); grid-row: span 2; font-weight: 700; font-variant-numeric: tabular-nums; color: #c9541f; }
+.stops b { font-weight: 600; }
+.stops span { grid-column: 2; font-size: 0.9em; color: rgba(70, 48, 28, 0.7); }
+.map-note { margin: 1.1em 0 0; font-size: 0.74em; color: rgba(70, 48, 28, 0.6); }
+.trip .label span { font-weight: 500; letter-spacing: 0.04em; }
+.album { display: flex; flex-wrap: wrap; gap: 0.4em; }
+.album::after { content: ""; flex-grow: 1000; }
+.album a { flex: var(--r) 1 calc(var(--r) * 8.4em); display: block; border-radius: 4px; overflow: hidden; background: rgba(16, 23, 27, 0.08); }
+.album img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.album a:hover img, .album a:focus-visible img { transform: scale(1.035); }
+
+.win-body.is-fill { padding: 0; overflow: hidden; }
+.shot { height: 100%; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.shot-img { display: block; min-height: 0; padding: 1em 1em 0; cursor: e-resize; }
+.shot-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shot figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.55em 0.9em 0.7em; font-size: 0.86em; color: rgba(16, 23, 27, 0.6); text-align: center; }
+.shot figcaption b { display: block; font-weight: 600; color: var(--ink); }
+.shot figcaption a { flex: none; width: 2.2em; height: 2.2em; display: grid; place-items: center; border: 1px solid rgba(16, 23, 27, 0.3); border-radius: 50%; color: var(--ink); font-size: 1.15em; line-height: 1; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.shot figcaption a:hover, .shot figcaption a:focus-visible { background: var(--ink); color: #fff; }
+
 .transcript p { margin: 0 0 0.95em; max-width: 33em; font-size: 1.24em; line-height: 1.45; letter-spacing: -0.012em; }
 .transcript p:last-child { margin-bottom: 0; }
 
@@ -310,6 +347,13 @@ body.is-inside .bar, body.is-inside .keys, body.is-inside .line { opacity: 0; po
   .row { grid-template-columns: 1fr; gap: 0.2em; }
   .proj h3 { font-size: 1.7em; }
   .reach .mail { font-size: 1.15em; }
+  .map .state { font-size: 13px; }
+  .map circle { r: 11px; }
+  .map g text { font-size: 13px; }
+  .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trip-hero { width: calc(100% + 2.4em); margin: -1.4em -1.2em 1.3em; aspect-ratio: 16 / 9; object-position: 50% 40%; }
+  .trip-line { font-size: 1.9em; }
+  .album a { flex-basis: calc(var(--r) * 7em); }
   .note { display: none; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
