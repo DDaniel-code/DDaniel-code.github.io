@@ -242,11 +242,11 @@ window.SITE = {
       "text": "B.S. in Statistics and Data Science, minor in Risk Management. Graduated with Distinction."
     }
   ],
-  "activities": [
+  "volunteer": [
     {
       "name": "Program Admission Ambassador",
       "meta": "Carnegie Mellon University, MISM",
-      "when": "2026 – Present",
+      "when": "Dec 2026 – Present",
       "progress": false,
       "href": null,
       "text": "Student ambassador for admissions to the Master of Information Systems Management program."

@@ -140,8 +140,8 @@
         ${rows(DATA.education)}
         <h3 class="label">Experience</h3>
         ${rows(DATA.roles.map((role) => ({ when: role.when, name: role.title, meta: role.org, text: role.text })))}
-        <h3 class="label">Activities</h3>
-        ${rows(DATA.activities)}`,
+        <h3 class="label">Volunteer</h3>
+        ${rows(DATA.volunteer)}`,
     }),
 
     about: () => ({
