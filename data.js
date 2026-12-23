@@ -31,7 +31,15 @@ window.SITE = {
       "w": 1600,
       "h": 1000,
       "alt": "CareMatch results for dialysis in Delhi: three facilities with quoted evidence, next to a map",
-      "figure": false
+      "figure": false,
+      "arch": [
+        {
+          "src": "assets/arch/carematch.svg",
+          "w": 1280,
+          "h": 808,
+          "alt": "Four lanes: facility records, PIN codes and survey data are loaded into an in-memory index with a location resolver and an evidence grader; a distance-banded ranker and a quality review feed the Find care app, while access gaps, a call plan and a lead model feed the planner pages from committed snapshots"
+        }
+      ]
     },
     {
       "slug": "outage-forecasting",
@@ -54,7 +62,15 @@ window.SITE = {
       "w": 1200,
       "h": 750,
       "alt": "Diagram of the forecasting pipeline: observed history, known-future covariates and temporal descriptors feed leakage-safe features, three tree-based models and a fixed blend that forecasts 1, 6, 24 and 48 hours ahead",
-      "figure": true
+      "figure": true,
+      "arch": [
+        {
+          "src": "assets/arch/forecasting.svg",
+          "w": 1280,
+          "h": 705,
+          "alt": "Four lanes: a validated entity panel becomes history, future-covariate and origin-horizon features; Extra Trees, LightGBM and CatBoost feed a per-horizon blend with frozen weights, a zero clip and forecasts at 1, 6, 24 and 48 hours; entity-disjoint folds are used in development only"
+        }
+      ]
     },
     {
       "slug": "wifi-decoding",
@@ -85,7 +101,15 @@ window.SITE = {
       "w": 1400,
       "h": 1050,
       "alt": "Poster: Decoding Wi-Fi Packet Signals Using Deep Learning, with the pipeline, per-bit accuracy and results table",
-      "figure": false
+      "figure": false,
+      "arch": [
+        {
+          "src": "assets/arch/wifi.svg",
+          "w": 1280,
+          "h": 691,
+          "alt": "Four lanes: I/Q packets are filtered and split, augmented and normalized, then sent either through a per-symbol FFT to a 2D residual CNN and an attention CNN, or as raw I/Q to a 1D residual CNN and an archived masked autoencoder; all end in a 24-bit header head and its metrics"
+        }
+      ]
     },
     {
       "slug": "idealab",
@@ -109,7 +133,16 @@ window.SITE = {
       "w": 1200,
       "h": 750,
       "alt": "IdeaLab simulation view: a network of simulated personas reacting to a product idea, with an event feed",
-      "figure": false
+      "figure": false,
+      "arch": [
+        {
+          "src": "assets/arch/idealab.svg",
+          "w": 1280,
+          "h": 610,
+          "alt": "Four lanes: a React app calls FastAPI routes, which start a simulation engine made of a population generator, a round loop and a reporter; the engine calls the Claude API and writes to a SQL database, and its events stream back to the app",
+          "note": "Drawn from the public repository."
+        }
+      ]
     },
     {
       "slug": "dreamer",
@@ -137,7 +170,22 @@ window.SITE = {
       "w": 1680,
       "h": 588,
       "alt": "Learning curves for Dreamer V1 on cartpole-swingup from pixels: training and evaluation return over one million environment steps for imagination horizons of 5, 15 and 30 steps, with the reference score of 855 marked",
-      "figure": true
+      "figure": true,
+      "arch": [
+        {
+          "src": "assets/arch/dreamer-agent.svg",
+          "w": 1280,
+          "h": 593,
+          "alt": "Three lanes: DeepMind Control frames go into an episode replay; an encoder, a recurrent state-space model and a decoder with a reward head form the world model; imagination, a value network and an actor learn behaviour inside it, and the actor acts back in the real environment"
+        },
+        {
+          "src": "assets/arch/dreamer-system.svg",
+          "w": 1280,
+          "h": 656,
+          "alt": "Four lanes: Slurm and AWS jobs launch the training script, which writes checkpoints, episodes and run logs; checkpoint probes and table and figure builders analyse them; results folders and interactive pages are published",
+          "note": "The training script itself is the team’s code and lives in a private repository."
+        }
+      ]
     },
     {
       "slug": "gpu-inference-bench",
@@ -165,7 +213,16 @@ window.SITE = {
       "w": 880,
       "h": 362,
       "alt": "Animated bars: output tokens per second of one language model on six GPUs, first with one user at a time (17.6 to 220), then with 64 users at the same time (623 to 7,992)",
-      "figure": true
+      "figure": true,
+      "arch": [
+        {
+          "src": "assets/arch/gpu-bench.svg",
+          "w": 1280,
+          "h": 724,
+          "alt": "Four lanes: an AWS launcher and Slurm jobs start a plan runner; a load generator and a fault injector drive a vLLM server and a Transformers baseline on the GPU node, next to a supervisor and a GPU sampler; raw records become summaries and an explainer site, and health and metrics feed alert rules",
+          "note": "Three of the five faults ran on a real A40; the other two have run only against a stub server."
+        }
+      ]
     },
     {
       "slug": "retention-agent",
@@ -189,7 +246,16 @@ window.SITE = {
       "w": 1200,
       "h": 750,
       "alt": "Risk dashboard of a customer-retention reference app, running locally",
-      "figure": false
+      "figure": false,
+      "arch": [
+        {
+          "src": "assets/arch/crm-agent-stack.svg",
+          "w": 1280,
+          "h": 771,
+          "alt": "Four lanes: an ETL command and a synthetic generator produce raw CSVs; extract, validate, transform and load write a SQLite feature store read through a typed repository; a fourth lane shows the planned risk model, API, agent layer and evaluation stages as dashed boxes",
+          "note": "What is in my public repository today: stage 1 of 5, the data foundation. The dashed lane is planned."
+        }
+      ]
     }
   ],
   "roles": [
@@ -262,6 +328,8 @@ window.SITE = {
   ],
   "more": [
     {
+      "slug": "rice-mapping",
+      "arch": [{"src": "assets/arch/rice-mapping.svg", "w": 1280, "h": 650, "alt": "Four lanes: an Earth Engine sampler yields paired radar and optical image chips and a point feature table; a split and a paired loader feed a radar stream and an optical stream, joined by a late fusion network that outputs rice or non-rice; classical baselines read the feature table"}],
       "name": "Satellite-Based Rice Mapping",
       "meta": "Team Project",
       "when": "09/2025 – 12/2025",

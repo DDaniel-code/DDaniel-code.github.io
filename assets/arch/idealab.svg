@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 610" width="1280" height="610" font-family="'Inter Tight','Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">IdeaLab: system architecture</title><desc id="d">A product idea is dropped into a simulated society of AI personas, who react, talk to each other, and adopt or reject it.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto"><path d="M1 1.4L9 5L1 8.6z" fill="#34454e"/></marker><marker id="aw" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto"><path d="M1 1.4L9 5L1 8.6z" fill="#c9541f"/></marker></defs>
+<rect x="0.5" y="0.5" width="1279" height="609" rx="16" fill="#eef2f4" stroke="#cfd9dd"/>
+<text x="36" y="48" font-size="12.5" font-weight="600" letter-spacing="2.2" fill="#c9541f">SYSTEM ARCHITECTURE</text>
+<text x="36" y="82" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#10171b">IdeaLab</text>
+<text x="179.05500000000004" y="82" font-size="15.5" fill="#5b6b73">A product idea is dropped into a simulated society of AI personas, who react, talk to each other, and adopt or reject it.</text>
+<line x1="36" y1="96" x2="1244" y2="96" stroke="#10171b" stroke-width="1.4"/>
+<rect x="36.0" y="120" width="227.7" height="392.0" rx="10" fill="#f8fafb" stroke="#cfd9dd"/>
+<text x="50.0" y="149" font-size="12.5" letter-spacing="1.6"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-weight="600" fill="#c9541f">01</tspan><tspan dx="9" font-weight="700" fill="#10171b">CLIENT</tspan></text>
+<line x1="50.0" y1="161" x2="249.7" y2="161" stroke="#cfd9dd"/>
+<rect x="313.7" y="120" width="267.8" height="392.0" rx="10" fill="#f8fafb" stroke="#cfd9dd"/>
+<text x="327.7" y="149" font-size="12.5" letter-spacing="1.6"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-weight="600" fill="#c9541f">02</tspan><tspan dx="9" font-weight="700" fill="#10171b">API</tspan></text>
+<line x1="327.7" y1="161" x2="567.5" y2="161" stroke="#cfd9dd"/>
+<rect x="631.5" y="120" width="294.6" height="392.0" rx="10" fill="#f8fafb" stroke="#cfd9dd"/>
+<text x="645.5" y="149" font-size="12.5" letter-spacing="1.6"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-weight="600" fill="#c9541f">03</tspan><tspan dx="9" font-weight="700" fill="#10171b">SIMULATION ENGINE</tspan></text>
+<line x1="645.5" y1="161" x2="912.2" y2="161" stroke="#cfd9dd"/>
+<rect x="976.2" y="120" width="267.8" height="392.0" rx="10" fill="#f8fafb" stroke="#cfd9dd"/>
+<text x="990.2" y="149" font-size="12.5" letter-spacing="1.6"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-weight="600" fill="#c9541f">04</tspan><tspan dx="9" font-weight="700" fill="#10171b">MODELS AND DATA</tspan></text>
+<line x1="990.2" y1="161" x2="1230.0" y2="161" stroke="#cfd9dd"/>
+<path d="M249.7 327.0 L281.7 327.0 Q288.7 327.0 288.7 320.0 L288.7 236.5 Q288.7 229.5 295.7 229.5 L327.7 229.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M567.5 229.5 L606.5 229.5 L645.5 229.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M778.8 279.0 L778.8 299.0" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M778.8 398.0 L778.8 418.0" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M912.2 336.5 L938.2 336.5 Q945.2 336.5 945.2 329.5 L945.2 236.5 Q945.2 229.5 952.2 229.5 L990.2 229.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M912.2 446.0 L938.2 446.0 Q945.2 446.0 945.2 439.0 L945.2 236.5 Q945.2 229.5 952.2 229.5 L990.2 229.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M912.2 360.5 L950.2 360.5 Q957.2 360.5 957.2 367.5 L957.2 441.5 Q957.2 448.5 964.2 448.5 L990.2 448.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M912.2 470.0 L950.2 470.0 Q957.2 470.0 957.2 463.0 L957.2 455.5 Q957.2 448.5 964.2 448.5 L990.2 448.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M645.5 348.5 L625.5 348.5 Q618.5 348.5 618.5 355.5 L618.5 441.5 Q618.5 448.5 611.5 448.5 L567.5 448.5" fill="none" stroke="#34454e" stroke-width="1.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="567.5" y="426.5" width="51.0" height="20" rx="10" fill="#eef2f4"/>
+<text x="593.0" y="440.8" font-size="12.5" font-weight="500" text-anchor="middle" fill="#34454e">events</text>
+<path d="M327.7 448.5 L295.7 448.5 Q288.7 448.5 288.7 441.5 L288.7 360.0 Q288.7 353.0 281.7 353.0 L249.7 353.0" fill="none" stroke="#34454e" stroke-width="1.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="50.0" y="289.5" width="199.7" height="99.0" rx="7" fill="#ffffff" stroke="#aebcc3" stroke-width="1.2"/>
+<rect x="59.0" y="300.5" width="3.5" height="77.0" rx="1.75" fill="#4d6672"/>
+<text x="73.0" y="324.5" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#10171b">React app</text>
+<text x="73.0" y="348.5" font-size="14.5" fill="#5b6b73">React 18 + Vite, live</text>
+<text x="73.0" y="367.5" font-size="14.5" fill="#5b6b73">network graph</text>
+<rect x="327.7" y="180.0" width="239.8" height="99.0" rx="7" fill="#ffffff" stroke="#aebcc3" stroke-width="1.2"/>
+<rect x="336.7" y="191.0" width="3.5" height="77.0" rx="1.75" fill="#4d6672"/>
+<text x="350.7" y="215.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#10171b">FastAPI routes</text>
+<text x="350.7" y="239.0" font-size="14.5" fill="#5b6b73">simulations, assets, personas,</text>
+<text x="350.7" y="258.0" font-size="14.5" fill="#5b6b73">optional sign-in</text>
+<rect x="327.7" y="399.0" width="239.8" height="99.0" rx="7" fill="#ffffff" stroke="#aebcc3" stroke-width="1.2"/>
+<rect x="336.7" y="410.0" width="3.5" height="77.0" rx="1.75" fill="#4d6672"/>
+<text x="350.7" y="434.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#10171b">Event stream</text>
+<text x="350.7" y="458.0" font-size="14.5" fill="#5b6b73">server-sent events, replay from</text>
+<text x="350.7" y="477.0" font-size="14.5" fill="#5b6b73">the database</text>
+<rect x="645.5" y="180.0" width="266.6" height="99.0" rx="7" fill="#ffffff" stroke="#aebcc3" stroke-width="1.2"/>
+<rect x="654.5" y="191.0" width="3.5" height="77.0" rx="1.75" fill="#4d6672"/>
+<text x="668.5" y="215.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#10171b">Population generator</text>
+<text x="668.5" y="239.0" font-size="14.5" fill="#5b6b73">30 personas, 8 archetypes, a social</text>
+<text x="668.5" y="258.0" font-size="14.5" fill="#5b6b73">graph</text>
+<rect x="645.5" y="299.0" width="266.6" height="99.0" rx="7" fill="#10171b" stroke="#10171b" stroke-width="1.2"/>
+<rect x="654.5" y="310.0" width="3.5" height="77.0" rx="1.75" fill="#c9541f"/>
+<text x="668.5" y="334.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#ffffff">Round loop</text>
+<text x="668.5" y="358.0" font-size="14.5" fill="#b7c5cb">awareness, reaction, discussion,</text>
+<text x="668.5" y="377.0" font-size="14.5" fill="#b7c5cb">influence, spread, adoption</text>
+<rect x="645.5" y="418.0" width="266.6" height="80.0" rx="7" fill="#ffffff" stroke="#aebcc3" stroke-width="1.2"/>
+<rect x="654.5" y="429.0" width="3.5" height="58.0" rx="1.75" fill="#4d6672"/>
+<text x="668.5" y="453.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#10171b">Convergence + reporter</text>
+<text x="668.5" y="477.0" font-size="14.5" fill="#5b6b73">tracks outcomes, writes the report</text>
+<rect x="990.2" y="180.0" width="239.8" height="99.0" rx="7" fill="#f8fafb" stroke="#8fa1aa" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="999.2" y="191.0" width="3.5" height="77.0" rx="1.75" fill="#aebcc3"/>
+<text x="1013.2" y="215.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#3b4a52">Claude API</text>
+<text x="1013.2" y="239.0" font-size="14.5" fill="#5b6b73">Haiku for reactions, Sonnet for</text>
+<text x="1013.2" y="258.0" font-size="14.5" fill="#5b6b73">reports</text>
+<rect x="990.2" y="399.0" width="239.8" height="99.0" rx="7" fill="#e3eaed" stroke="#9fb0b8" stroke-width="1.2"/>
+<rect x="999.2" y="410.0" width="3.5" height="77.0" rx="1.75" fill="#7d929c"/>
+<text x="1013.2" y="434.0" font-size="19" font-weight="650" letter-spacing="-0.2" fill="#10171b">SQL database</text>
+<text x="1013.2" y="458.0" font-size="14.5" fill="#5b6b73">PostgreSQL, SQLite fallback;</text>
+<text x="1013.2" y="477.0" font-size="14.5" fill="#5b6b73">4 tables</text>
+<line x1="36" y1="530" x2="1244" y2="530" stroke="#cfd9dd"/>
+<text x="36" y="566" font-size="15"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#10171b">30</tspan><tspan dx="8" fill="#5b6b73">personas</tspan></text>
+<text x="164.9848" y="566" font-size="15"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#10171b">8</tspan><tspan dx="8" fill="#5b6b73">behavioural archetypes</tspan></text>
+<text x="376.42719999999997" y="566" font-size="15"><tspan font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#10171b">8</tspan><tspan dx="8" fill="#5b6b73">rounds per run</tspan></text>
+<text x="1147.3" y="565" font-size="13.5" fill="#5b6b73">external service</text>
+<rect x="1111.3" y="552" width="26" height="17" rx="4" fill="#f8fafb" stroke="#8fa1aa" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1018.5" y="565" font-size="13.5" fill="#5b6b73">live events</text>
+<path d="M978.5 560.5 h30" stroke="#34454e" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<text x="882.5" y="565" font-size="13.5" fill="#5b6b73">request path</text>
+<path d="M842.5 560.5 h30" stroke="#34454e" stroke-width="1.6" marker-end="url(#ar)"/>
+</svg>

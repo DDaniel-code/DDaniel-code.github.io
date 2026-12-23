@@ -14,6 +14,9 @@ opens the desktop directly and skips the film.
 - `data.js`: all projects, roles and links. Edit this file to change the content.
 - `clips/`: the footage (from Pexels, graded and cut to 4:3) and its poster frames.
 - `assets/`: project images, the Wi-Fi report and `og.jpg`.
+- `assets/arch/`: one system architecture drawing per project, as SVG. They are written by
+  `python3 tools/specs.py`: `tools/specs.py` lists the lanes, boxes and arrows of each drawing,
+  `tools/arch.py` lays them out. Each drawing is listed under its project's `arch` in `data.js`.
 - `trip/`: the road trip photos, each in a small and a large size, with their metadata
   removed. Their order, captions and the map's route are in `data.js` under `trip`.
 
