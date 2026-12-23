@@ -20,8 +20,18 @@
         <div>
           <h4>${item.href ? `<a href="${item.href}">${item.name}</a>` : item.name}${item.meta ? ` <span class="meta">· ${item.meta}</span>` : ""}${chip(item.progress)}</h4>
           <p>${item.text}</p>
+          ${item.arch ? `<p class="row-link"><a href="#work/${item.slug}">System architecture →</a></p>` : ""}
         </div>
       </li>`).join("")}</ul>`;
+
+  // a project's system architecture: one drawing or two, each opens at full size
+  const drawings = (item) => (item.arch ? `
+            <div class="archs">${item.arch.map((f) => `
+            <figure class="arch">
+              <a href="${f.src}" target="_blank" rel="noopener" aria-label="Open the diagram at full size"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${f.alt}" loading="lazy" /></a>
+              ${f.note ? `<figcaption>${f.note}</figcaption>` : ""}
+            </figure>`).join("")}
+            </div>` : "");
 
   // ---------- the road trip: every photo in the order it was taken ----------
   const TRIP = DATA.trip;
@@ -112,6 +122,22 @@
 
     project: (slug) => {
       const index = DATA.projects.findIndex((p) => p.slug === slug);
+      // an entry under "More work" that has a drawing gets a small page of its own
+      const more = index < 0 ? DATA.more.find((item) => item.slug === slug && item.arch) : null;
+      if (more) {
+        return {
+          title: more.name,
+          back: { href: "#work", label: "Work" },
+          html: `
+          <div class="proj">
+            <p class="when">${more.when}${more.meta ? ` · ${more.meta}` : ""}${chip(more.progress)}</p>
+            <h3>${more.name}</h3>
+            <p class="text">${more.text}</p>
+            ${more.href ? `<p class="links"><a href="${more.href}">Code</a></p>` : ""}
+            ${drawings(more)}
+          </div>`,
+        };
+      }
       if (index < 0) return views.work();
       const p = DATA.projects[index];
       const next = DATA.projects[(index + 1) % DATA.projects.length];
@@ -128,6 +154,7 @@
             <p class="text">${p.text}</p>
             <ul class="tags">${p.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
             ${p.links.length ? `<p class="links">${p.links.map((link) => `<a href="${link.href}">${link.label}</a>`).join("")}</p>` : ""}
+            ${drawings(p)}
             <p class="next"><a href="#work/${next.slug}">Next: ${next.title} →</a></p>
           </div>`,
       };
@@ -237,7 +264,7 @@
   body.addEventListener("click", async (event) => {
     const link = event.target.closest("a[href]");
     if (link && !link.getAttribute("href").startsWith("#")) {
-      const what = link.classList.contains("proj-img") ? "picture" : link.textContent.trim();
+      const what = link.classList.contains("proj-img") ? "picture" : link.closest(".arch") ? "architecture" : link.textContent.trim();
       track.event(`link ${shown} ${what}`, link.href);
     }
     const mail = event.target.closest("#mail");

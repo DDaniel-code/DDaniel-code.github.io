@@ -239,6 +239,16 @@ body.is-inside .bar, body.is-inside .keys, body.is-inside .line { opacity: 0; po
   transition: border-color 0.25s;
 }
 .links a:hover, .next a:hover, .reach a:hover { border-color: var(--ink); }
+/* a project's system architecture: the drawing brings its own paper and border */
+.archs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6em; margin: 2.4em 0 0; }
+.arch { margin: 0; min-width: 0; }
+.arch a { display: block; border-radius: 8px; cursor: zoom-in; transition: box-shadow 0.3s; }
+.arch a:hover, .arch a:focus-visible { box-shadow: 0 6px 22px rgba(4, 10, 14, 0.14); }
+.arch img { display: block; width: 100%; height: auto; }
+.arch figcaption { margin-top: 0.7em; max-width: 62ch; font-size: 0.82em; line-height: 1.45; color: rgba(16, 23, 27, 0.6); }
+.row-link { margin-top: 0.45em !important; font-size: 0.86em !important; font-weight: 600; }
+.row-link a { text-decoration: none; border-bottom: 1.5px solid rgba(16, 23, 27, 0.25); transition: border-color 0.25s; }
+.row-link a:hover { border-color: var(--ink); }
 .next { margin: 2.6em 0 0; padding-top: 1.2em; border-top: 1px solid rgba(16, 23, 27, 0.1); font-size: 0.9em; text-align: right; }
 
 /* the road trip is the warm corner of a grey desktop: peach at the top fading into
@@ -346,6 +356,9 @@ body.is-inside .bar, body.is-inside .keys, body.is-inside .line { opacity: 0; po
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: 1fr; gap: 0.2em; }
   .proj h3 { font-size: 1.7em; }
+  /* a drawing stays readable on a phone: it keeps its size and slides sideways */
+  .arch a { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .arch img { width: 720px; max-width: none; }
   .reach .mail { font-size: 1.15em; }
   .map .state { font-size: 13px; }
   .map circle { r: 11px; }
