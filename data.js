@@ -251,9 +251,9 @@ window.SITE = {
         {
           "src": "assets/arch/crm-agent-stack.svg",
           "w": 1280,
-          "h": 771,
-          "alt": "Four lanes: an ETL command and a synthetic generator produce raw CSVs; extract, validate, transform and load write a SQLite feature store read through a typed repository; a fourth lane shows the planned risk model, API, agent layer and evaluation stages as dashed boxes",
-          "note": "What is in my public repository today: stage 1 of 5, the data foundation. The dashed lane is planned."
+          "h": 691,
+          "alt": "Three lanes: an ETL command and a synthetic generator produce raw CSVs; extract, validate, transform and load write a SQLite feature store; a typed repository reads it",
+          "note": "What is in my public repository: the data foundation."
         }
       ]
     }
