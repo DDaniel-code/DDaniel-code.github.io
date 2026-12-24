@@ -344,10 +344,29 @@ D.append(Diagram(
     legend=[("solid", "request path"), ("dash", "live events"), ("ext", "external service")],
 ))
 
+# Short cards for the GitHub profile page: slug -> (line above the title, one sentence or None for the drawing's own)
+CARDS = {
+    "carematch": ("CMU × Databricks Datathon · Fall 2026", None),
+    "forecasting": ("INFORMS 2026 Data Challenge", None),
+    "wifi": ("UNC Data Science Practicum · Spring 2026", None),
+    "dreamer-agent": ("CMU 11-785 · Fall 2026", "A reproduction of Dreamer V1: a world model learned from 64 × 64 images, and a policy trained entirely inside what that model imagines."),
+    "crm-agent-stack": ("AI agent project", None),
+    "gpu-bench": ("Personal project · in progress", None),
+}
+
 if __name__ == "__main__":
     # python3 tools/specs.py [slug ...]   writes assets/arch/<slug>.svg
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "arch")
     os.makedirs(out, exist_ok=True)
+    if sys.argv[1:2] == ["--cards"]:
+        # python3 tools/specs.py --cards <folder>   writes <folder>/<slug>.svg for the profile page
+        from arch import card
+        for d in D:
+            if d.slug in CARDS:
+                d.layout()
+                open(os.path.join(sys.argv[2], d.slug + ".svg"), "w").write(card(d, *CARDS[d.slug]) + "\n")
+                print("card", d.slug)
+        sys.exit()
     want = sys.argv[1:]
     for d in D:
         if want and d.slug not in want:

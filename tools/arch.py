@@ -288,6 +288,62 @@ class Diagram:
         return "\n".join(o)
 
 
+def card(d, kicker, sub=None, width=1040):
+    """A short version for a profile page: one box per lane, the names of its parts, the key numbers."""
+    P, G = 30, 30
+    lanes = d.lanes
+    inner = width - 2 * P - G * (len(lanes) - 1)
+    total = sum(l.width for l in lanes)
+    o = []
+    y = P + 11
+    o.append(f'<text x="{P}" y="{y}" font-size="12" font-weight="600" letter-spacing="2" fill="{WARM}">{escape(kicker.upper())}</text>')
+    y += 36
+    o.append(f'<text x="{P}" y="{y}" font-size="29" font-weight="700" letter-spacing="-0.6" fill="{INK}">{escape(d.title)}</text>')
+    for line in wrap(sub or d.sub, 15.5, width - 2 * P)[:2]:
+        y += 25 if line is not None and y == P + 47 else 20
+        o.append(f'<text x="{P}" y="{y}" font-size="15.5" fill="{DIM}">{escape(line)}</text>')
+    top = y + 20
+    boxes, x = [], P
+    for lane in lanes:
+        lw = inner * lane.width / total
+        rows = [(n, wrap(n.title, 16, lw - 28 - 18, True)) for n in lane.nodes]
+        boxes.append((x, lw, lane, rows, 44 + sum(len(r) * 20 + 9 for _, r in rows) + 8))
+        x += lw + G
+    lh = max(b[4] for b in boxes)
+    for i, (x, lw, lane, rows, _) in enumerate(boxes):
+        o.append(f'<rect x="{x:.1f}" y="{top}" width="{lw:.1f}" height="{lh}" rx="9" fill="{PANEL}" stroke="{RULE}"/>')
+        size, ls, name = 12.0, 1.5, lane.name.upper()
+        while text_w(name, size, True) + ls * len(name) + 30 > lw - 28 and size > 9.5:
+            size, ls = size - 0.5, max(0.3, ls - 0.25)
+        o.append(f'<text x="{x + 14:.1f}" y="{top + 27}" font-size="{size}" letter-spacing="{ls}"><tspan font-family="{MONO}" font-weight="600" fill="{WARM}">{i + 1:02d}</tspan><tspan dx="8" font-weight="700" fill="{INK}">{escape(name)}</tspan></text>')
+        o.append(f'<line x1="{x + 14:.1f}" y1="{top + 39}" x2="{x + lw - 14:.1f}" y2="{top + 39}" stroke="{RULE}"/>')
+        ry = top + 44 + 9
+        for n, lines in rows:
+            if n.kind == "ext":
+                o.append(f'<rect x="{x + 14.6:.1f}" y="{ry + 4.6}" width="6.8" height="6.8" rx="2" fill="none" stroke="#8fa1aa" stroke-width="1.2" stroke-dasharray="2 1.4"/>')
+            else:
+                o.append(f'<rect x="{x + 14:.1f}" y="{ry + 4}" width="8" height="8" rx="2.2" fill="{WARM if n.kind in ("core", "out") else "#7d929c"}"/>')
+            for line in lines:
+                tcol, wt = (DIM, 500) if n.kind == "ext" else (INK, 700 if n.kind == "core" else 550)
+                o.append(f'<text x="{x + 32:.1f}" y="{ry + 13.5}" font-size="16" font-weight="{wt}" letter-spacing="-0.1" fill="{tcol}">{escape(line)}</text>')
+                ry += 20
+            ry += 9
+        if i:
+            planned = ' stroke-dasharray="5 4"' if all(n.kind == "ext" for n in lane.nodes) else ""
+            o.append(f'<path d="M{x - G + 6:.1f} {top + lh / 2:.1f} H{x - 6:.1f}" stroke="{LINE}" stroke-width="1.6"{planned} marker-end="url(#ar)"/>')
+    fy = top + lh + 36
+    x = P
+    for big, small in d.facts:
+        o.append(f'<text x="{x}" y="{fy}" font-size="14.5"><tspan font-family="{MONO}" font-size="18" font-weight="600" fill="{INK}">{escape(big)}</tspan><tspan dx="8" fill="{DIM}">{escape(small)}</tspan></text>')
+        x += text_w(big, 18) * 1.16 + text_w(small, 14.5) + 40
+    H = fy + P - 6
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {H:.0f}" width="{width}" height="{H:.0f}" font-family="{FONT}" role="img" aria-labelledby="t d">'
+            f'<title id="t">{escape(d.title)}</title><desc id="d">{escape(sub or d.sub)}</desc>'
+            f'<defs><marker id="ar" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto"><path d="M1 1.4L9 5L1 8.6z" fill="{LINE}"/></marker></defs>'
+            f'<rect x="0.5" y="0.5" width="{width - 1}" height="{H - 1:.0f}" rx="14" fill="{PAPER}" stroke="{RULE}"/>')
+    return head + "\n" + "\n".join(o) + "\n</svg>"
+
+
 def path_d(pts, r=7):
     """Orthogonal polyline with small rounded corners."""
     pts = [p for i, p in enumerate(pts) if i == 0 or p != pts[i - 1]]
