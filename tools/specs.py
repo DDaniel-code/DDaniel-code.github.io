@@ -270,7 +270,7 @@ D.append(Diagram(
 # ---------------------------------------------------------------- CRM agent stack
 D.append(Diagram(
     "crm-agent-stack", "CRM Agent Stack",
-    "Reliable data first: a tested, local-first data foundation that later model and agent layers will read from, never overwrite.",
+    "Reliable data first: synthetic sources, an ETL pipeline that stops on bad data, and a SQLite feature store read through typed records.",
     [
         Lane("Entry and sources", [
             N("cli", "ETL command", "python -m scripts.run_etl"),
@@ -289,12 +289,6 @@ D.append(Diagram(
             N("prof", "CustomerProfile", "typed Pydantic record", "out"),
             N("rep", "Run report", "etl_report.json", gap=14),
         ]),
-        Lane("Roadmap", [
-            N("s2", "Risk model", "stage 2: training, scoring, explanations", "ext", tag="planned"),
-            N("s3", "API + rule-based advice", "stage 3: FastAPI, reviewer guardrails", "ext"),
-            N("s4", "Agent layer", "stage 4: LLM providers, retrieval, memory", "ext"),
-            N("s5", "Evaluation + delivery", "stage 5: golden cases, UI, containers", "ext"),
-        ]),
     ],
     [
         E("cli", "gen"), E("gen", "csv"),
@@ -302,11 +296,9 @@ D.append(Diagram(
         E("ex", "va"), E("va", "tf"), E("tf", "lo"),
         E("lo", "db", grp="db"), E("lo", "rep", grp="rep", sy=14),
         E("db", "repo"), E("repo", "prof"),
-        E("prof", "s2", dash=True),
-        E("s2", "s3", dash=True), E("s3", "s4", dash=True), E("s4", "s5", dash=True),
     ],
-    facts=[("Stage 1 of 5", "is in the repository"), ("4", "derived features"), ("CI", "ruff, pytest, ETL smoke run")],
-    legend=[("solid", "built and tested"), ("ext", "planned, not yet published")],
+    facts=[("2", "tables in the store"), ("4", "derived features"), ("CI", "ruff, pytest, ETL smoke run")],
+    legend=[("solid", "built and tested")],
 ))
 
 # ---------------------------------------------------------------- IdeaLab
