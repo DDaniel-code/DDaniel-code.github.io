@@ -1,16 +1,32 @@
-// Eight shots. The words are Daniel's, unchanged; a long sentence is only
-// split at its own punctuation so it can be read one breath at a time.
+// A monologue. Seven sentences are said to one empty chair by a window, and between them the
+// city outside cuts in for a second, emptier every time: a crowd by day, a crowd
+// by night, a platform, one man walking home, a street, a parking deck with
+// nobody on it. The eighth sentence is the laptop. The words are
+// Daniel's, unchanged; a long sentence is only split at its own punctuation so
+// it can be read one breath at a time.
 (() => {
-  const SHOTS = [
-    { clip: "pittsburgh", lines: ["Once, I feared falling behind.", "Later, I feared living an unremarkable life."] },
-    { clip: "library", lines: ["I sought to understand the world,", "only to discover how little of it I knew."] },
-    { clip: "rain", lines: ["A lot of my growth has come from getting things wrong,", "questioning my own assumptions,", "and slowly turning confusion into a better mental model."] },
-    { clip: "road", lines: ["Perhaps wisdom lies not in conquering the world,", "but in understanding what is worth pursuing."] },
-    { clip: "hands", lines: ["I want to build things that are genuinely useful,", "not merely impressive."] },
-    { clip: "beach", lines: ["May I spend this life learning something true,", "creating something meaningful,", "and leaving something worth passing on."] },
-    { clip: "skyline", lines: ["For now, I’m still learning, still building, and still finding my way."] },
-    { clip: "laptop", lines: ["Thanks for stopping by."], last: true },
+  const WORDS = [
+    ["Once, I feared falling behind.", "Later, I feared living an unremarkable life."],
+    ["I sought to understand the world,", "only to discover how little of it I knew."],
+    ["A lot of my growth has come from getting things wrong,", "questioning my own assumptions,", "and slowly turning confusion into a better mental model."],
+    ["Perhaps wisdom lies not in conquering the world,", "but in understanding what is worth pursuing."],
+    ["I want to build things that are genuinely useful,", "not merely impressive."],
+    ["May I spend this life learning something true,", "creating something meaningful,", "and leaving something worth passing on."],
+    ["For now, I’m still learning, still building, and still finding my way."],
+    ["Thanks for stopping by."],
   ];
+  const OUTSIDE = ["rush", "crowd", "platform", "walker", "street", "parking"];
+  const CUT_OF = "v=20"; // change it when a clip is replaced under the same name, or browsers keep the old one
+  const CUT = 1150; // how long the outside gets
+  const PUSH = 0.022; // how far the camera closes in on the room per sentence
+
+  // n is the sentence a shot belongs to; hard means it arrives on a cut, not a dissolve
+  const SHOTS = [];
+  WORDS.slice(0, -1).forEach((lines, i) => {
+    SHOTS.push({ n: i + 1, clip: "room", lines, hard: i > 0, lead: i ? 800 : 1700, tail: 600, from: 1 + PUSH * i, to: 1 + PUSH * (i + 1) });
+    if (OUTSIDE[i]) SHOTS.push({ n: i + 1, clip: OUTSIDE[i], lines: [], lead: CUT, tail: 0, hard: true });
+  });
+  SHOTS.push({ n: WORDS.length, clip: "laptop", lines: WORDS.at(-1), last: true });
 
   const LEAD = 1700; // picture alone before the first words
   const TAIL = 1100; // picture alone after the last words
@@ -20,9 +36,11 @@
   // one flat list of beats: [shot, line or null, how long]
   const beats = [];
   SHOTS.forEach((shot, s) => {
-    beats.push({ s, text: null, ms: LEAD });
+    const tail = shot.tail ?? (shot.last ? 2600 : TAIL);
+    beats.push({ s, text: null, ms: shot.lead ?? LEAD });
     shot.lines.forEach((text) => beats.push({ s, text, ms: readTime(text) }));
-    beats.push({ s, text: null, ms: shot.last ? 2600 : TAIL });
+    if (tail) beats.push({ s, text: null, ms: tail });
+    shot.ms = beats.filter((beat) => beat.s === s).reduce((sum, beat) => sum + beat.ms + (beat.text ? GAP : 0), 0);
   });
   const total = beats.reduce((sum, beat) => sum + beat.ms, 0);
 
@@ -34,15 +52,20 @@
   const keys = document.getElementById("keys");
 
   // ---------- the clips ----------
+  // shots that name the same clip share one video
+  const made = {};
   const videos = SHOTS.map((shot, i) => {
+    if (made[shot.clip]) return made[shot.clip];
     const video = document.createElement("video");
     video.muted = true;
     video.playsInline = true;
     video.loop = !shot.last;
-    video.preload = i < 2 ? "auto" : "none";
-    video.poster = `clips/${shot.clip}.jpg`;
-    video.src = `clips/${shot.clip}.mp4`;
+    video.preload = i < 3 ? "auto" : "none";
+    video.dataset.clip = shot.clip;
+    video.poster = `clips/${shot.clip}.jpg?${CUT_OF}`;
+    video.src = `clips/${shot.clip}.mp4?${CUT_OF}`;
     reel.append(video);
+    made[shot.clip] = video;
     return video;
   });
 
@@ -71,23 +94,38 @@
   let paused = false;
   let inside = false;
   let swap = null;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const showShot = (s) => {
     if (s === shotOn) return;
+    const from = videos[shotOn];
+    const shot = SHOTS[s];
     shotOn = s;
-    videos.forEach((video, i) => {
-      if (i === s) {
-        video.preload = "auto";
-        video.currentTime = 0;
+    frame.classList.toggle("is-hard", !!shot.hard);
+    // the slow push: it belongs to the video, so a shot keeps moving while it fades out
+    videos[s].push?.cancel();
+    videos[s].push = calm ? null : videos[s].animate(
+      [{ transform: `scale(${shot.from ?? 1})` }, { transform: `scale(${shot.to ?? 1.06})` }],
+      { duration: shot.from ? shot.ms : 26000, fill: "both" },
+    );
+    if (paused) videos[s].push?.pause();
+    new Set(videos).forEach((video) => {
+      if (video === videos[s]) {
+        if (video !== from) {
+          video.preload = "auto";
+          video.currentTime = 0;
+        }
         video.classList.add("is-on");
         if (!paused) video.play().catch(() => {});
       } else {
         video.classList.remove("is-on");
-        setTimeout(() => { if (shotOn !== i) video.pause(); }, 1600);
+        setTimeout(() => { if (videos[shotOn] !== video) video.pause(); }, 1600);
       }
     });
-    const next = videos[s + 1];
-    if (next && next.preload !== "auto") { next.preload = "auto"; next.load(); }
+    // a cut cannot wait for the network, so stay two cuts ahead
+    [videos[s + 1], videos[s + 3]].forEach((next) => {
+      if (next && next.preload !== "auto") { next.preload = "auto"; next.load(); }
+    });
   };
 
   const say = (text) => {
@@ -139,8 +177,10 @@
       clearTimeout(timer);
       left = Math.max(300, left - (Date.now() - startedAt));
       videos[shotOn]?.pause();
+      videos[shotOn]?.push?.pause();
     } else {
       videos[shotOn]?.play().catch(() => {});
+      videos[shotOn]?.push?.play();
       arm(left);
     }
   };
@@ -201,7 +241,8 @@
   });
   document.getElementById("skip").addEventListener("click", () => {
     if (inside) return;
-    track.event(`film-skipped-shot-${beats[at].s + 1}`, `Skipped the film during shot ${beats[at].s + 1} of ${SHOTS.length}`);
+    const n = SHOTS[beats[at].s].n;
+    track.event(`film-skipped-shot-${n}`, `Skipped the film during sentence ${n} of ${WORDS.length}`);
     enter();
   });
 
@@ -210,7 +251,7 @@
     total,
     enter,
     restart,
-    sentences: SHOTS.map((shot) => shot.lines.join(" ").replace(/— /g, "—")),
+    sentences: WORDS.map((lines) => lines.join(" ").replace(/— /g, "—")),
     state: () => ({ at, shotOn, paused, inside, text: sub.textContent }),
   };
 })();

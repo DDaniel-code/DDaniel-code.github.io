@@ -2,14 +2,16 @@
 
 A personal website in plain HTML, CSS and JavaScript, with no build step.
 
-The page opens as a short film in a 4:3 frame: eight shots, one sentence at a time. At the
+The page opens as a short film in a 4:3 frame: a monologue of eight sentences. Seven are
+said to one empty chair by a window, with the city outside cutting in for a second between them, from a
+crowded street down to an empty parking deck. At the
 end the camera goes into a laptop screen, and the screen is a small desktop that holds the
 work (`#work`), the path (`#path`), the film's words (`#about`), contact details
 (`#contact`) and a photo album of a winter road trip (`#trip`). Any of those addresses
 opens the desktop directly and skips the film.
 
 - `index.html`: the frame, the desktop and its files.
-- `film.css`, `film.js`: the film (shots, subtitles, timing, the push into the screen).
+- `film.css`, `film.js`: the film (the sentences, the cuts, timing, the push into the screen).
 - `desk.css`, `desk.js`: the desktop and its window.
 - `data.js`: all projects, roles and links. Edit this file to change the content.
 - `clips/`: the footage (from Pexels, graded and cut to 4:3) and its poster frames.

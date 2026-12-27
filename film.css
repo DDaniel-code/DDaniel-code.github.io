@@ -1,4 +1,4 @@
-/* A short film in a 4:3 frame. One shot, one sentence at a time. */
+/* A short film in a 4:3 frame. One room, one sentence at a time. */
 :root {
   --black: #07090b;
   --white: #f1f4f5;
@@ -81,8 +81,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   opacity: 0;
   transition: opacity 1.5s ease;
 }
-.reel video.is-on { opacity: 1; animation: drift 26s linear both; }
-@keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+.reel video.is-on { opacity: 1; }
+/* a cut, not a dissolve */
+.frame.is-hard .reel video, .frame.is-hard .sub { transition: none; }
+/* the room: the camera closes in on the empty chair (film.js) */
+.reel video[data-clip="room"] { transform-origin: 40% 58%; }
 
 /* film grain and a soft falloff at the edges */
 .grain {
@@ -172,7 +175,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reel video.is-on { animation: none; }
   .grain { animation: none; }
   .reel { transition: none; }
 }
