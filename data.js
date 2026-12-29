@@ -34,6 +34,12 @@ window.SITE = {
       "figure": false,
       "arch": [
         {
+          "src": "assets/arch/carematch-overview.svg",
+          "w": 1000,
+          "h": 672,
+          "alt": "CareMatch on one page: a service and a place, PIN codes and facility records go in; rules grade the evidence, rank by distance band and check every quote; planners get a lead model, access gaps and planner pages"
+        },
+        {
           "src": "assets/arch/carematch.svg",
           "w": 1280,
           "h": 808,
@@ -216,6 +222,12 @@ window.SITE = {
       "figure": true,
       "arch": [
         {
+          "src": "assets/arch/gpu-bench-overview.svg",
+          "w": 1000,
+          "h": 578,
+          "alt": "The benchmark on one page: a launcher starts the plan runner on a GPU node, the load generator sends the same prompts to a vLLM server and a Transformers baseline, and the records become summaries and an explainer site"
+        },
+        {
           "src": "assets/arch/gpu-bench.svg",
           "w": 1280,
           "h": 724,
@@ -249,11 +261,17 @@ window.SITE = {
       "figure": false,
       "arch": [
         {
+          "src": "assets/arch/crm-agent-stack-overview.svg",
+          "w": 1000,
+          "h": 604,
+          "alt": "CRM Agent Stack on one page: facts built offline, the console and API, and the agents of one analysis ending in a reviewed report that a second person approves"
+        },
+        {
           "src": "assets/arch/crm-agent-stack.svg",
           "w": 1280,
           "h": 691,
           "alt": "Three lanes: an ETL command and a synthetic generator produce raw CSVs; extract, validate, transform and load write a SQLite feature store; a typed repository reads it",
-          "note": "What is in my public repository: the data foundation."
+          "note": "The data foundation in detail."
         }
       ]
     }
