@@ -336,12 +336,9 @@ D.append(Diagram(
     legend=[("solid", "request path"), ("dash", "live events"), ("ext", "external service")],
 ))
 
-# The three projects with a demo use their whiteboard drawing there instead (tools/boards.py).
+# The profile page now shows the whiteboard drawings (tools/boards.py), so this list is empty.
 # Short cards for the GitHub profile page: slug -> (line above the title, one sentence or None for the drawing's own)
 CARDS = {
-    "forecasting": ("INFORMS 2026 Data Challenge", None),
-    "wifi": ("UNC Data Science Practicum · Spring 2026", None),
-    "dreamer-agent": ("CMU 11-785 · Fall 2026", "A reproduction of Dreamer V1: a world model learned from 64 × 64 images, and a policy trained entirely inside what that model imagines."),
 }
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ opens the desktop directly and skips the film.
 - `assets/arch/`: one system architecture drawing per project, as SVG. They are written by
   `python3 tools/specs.py`: `tools/specs.py` lists the lanes, boxes and arrows of each drawing,
   `tools/arch.py` lays them out. Each drawing is listed under its project's `arch` in `data.js`.
-  The projects with a demo also have a short whiteboard drawing, `<slug>-overview.svg`, written by
+  Six projects also have a short whiteboard drawing, `<slug>-overview.svg`, written by
   `python3 tools/boards.py` (`tools/board.py` draws, `tools/boards.py` places the boxes by hand).
 - `trip/`: the road trip photos, each in a small and a large size, with their metadata
   removed. Their order, captions and the map's route are in `data.js` under `trip`.

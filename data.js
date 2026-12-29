@@ -71,6 +71,12 @@ window.SITE = {
       "figure": true,
       "arch": [
         {
+          "src": "assets/arch/forecasting-overview.svg",
+          "w": 1000,
+          "h": 532,
+          "alt": "Multi-horizon forecasting on one page: a validated entity panel, history features and future covariates, three tree models, and a frozen per-horizon blend clipped at zero"
+        },
+        {
           "src": "assets/arch/forecasting.svg",
           "w": 1280,
           "h": 705,
@@ -109,6 +115,12 @@ window.SITE = {
       "alt": "Poster: Decoding Wi-Fi Packet Signals Using Deep Learning, with the pipeline, per-bit accuracy and results table",
       "figure": false,
       "arch": [
+        {
+          "src": "assets/arch/wifi-overview.svg",
+          "w": 1000,
+          "h": 552,
+          "alt": "Wi-Fi signal decoding on one page: I/Q packets are filtered, split and normalized; a per-symbol FFT view and a raw view feed four models; one head predicts the 24 header bits"
+        },
         {
           "src": "assets/arch/wifi.svg",
           "w": 1280,
@@ -178,6 +190,12 @@ window.SITE = {
       "alt": "Learning curves for Dreamer V1 on cartpole-swingup from pixels: training and evaluation return over one million environment steps for imagination horizons of 5, 15 and 30 steps, with the reference score of 855 marked",
       "figure": true,
       "arch": [
+        {
+          "src": "assets/arch/dreamer-overview.svg",
+          "w": 1000,
+          "h": 526,
+          "alt": "Dreamer on one page: episodes from the real environment train a world model; the value network and the actor learn inside imagined latent states, and the actor then acts in the real environment"
+        },
         {
           "src": "assets/arch/dreamer-agent.svg",
           "w": 1280,
